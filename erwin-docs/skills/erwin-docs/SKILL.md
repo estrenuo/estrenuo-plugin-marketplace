@@ -9,6 +9,22 @@ Doel: vragen over erwin Data Modeler beantwoorden uit de officiële 12.5-documen
 
 ## 1. Zoek eerst, classificeer daarna
 
+Heb je een shell met internet (Claude Code), dan haalt één opdracht de pagina's op, met volledige tekst, alleen uit 12.5:
+
+```bash
+python3 <skillmap>/scripts/erwin_docs.py zoek "<erwin-term>" "<tweede term>" "<derde term>"   # beste pagina's per term
+python3 <skillmap>/scripts/erwin_docs.py lees "<paginatitel of URL>" ...                     # onverkort, of een pagina uit "Ook gevonden"
+python3 <skillmap>/scripts/erwin_docs.py fouten "<regex>"                                    # opgeloste en bekende fouten, 12.5 t/m 15.0
+python3 <skillmap>/scripts/erwin_docs.py pdf "<deel van gidsnaam>" "<regex>"                 # PDF-gids, met paginanummers
+```
+
+`<skillmap>` is de map van dit bestand. Bedenk eerst alle termen die je vraag raakt: hooguit vier per `zoek`-opdracht, en meerdere opdrachten tegelijk als het er meer zijn. Filter de uitvoer niet met grep of head; hij past al. Lees een pagina alleen nog met `lees` als er `INGEKORT` bij staat en je de rest nodig hebt. Nog één ronde voor wat ontbreekt is genoeg. Het script legt zijn fouten zelf uit, dus lees de broncode niet.
+
+- **`WIJKT AF`** in de uitvoer: twee gidsen beschrijven hetzelfde verschillend. Raakt dat je advies, noem dan beide lezingen met hun bron en zeg hoe de gebruiker het test. Kies niet stil.
+- **Gaat het om een storing, fout of beperking**, draai dan in dezelfde beurt ook `fouten` en doe één web_search op `support.quest.com erwin <probleem>`. De KB-pagina's zelf weigeren ophalen: gebruik het zoekfragment en zeg bij de bewering zelf, niet pas in de bronnenlijst, dat je alleen dat las en voor welke versie het artikel geldt.
+
+Zonder shell, of als het script `FOUT` meldt, geldt de webroute.
+
 De snelste en meest betrouwbare route naar een antwoord is bijna altijd dezelfde:
 
 ```
@@ -18,11 +34,13 @@ web_search: bookshelf erwin 12.5 "<exacte erwin-featurenaam>"
 
 Zoek op de **erwin-term zelf**, niet op je omschrijving ervan. "erwin Bulk Editor wizard" werkt. "erwin bewerk meerdere objecten tegelijk" niet. Ken je de erwin-term niet, dan is dat het eigenlijke probleem: los dat eerst op via `references/vraag-naar-pagina.md`.
 
-Deze route werkte in zes testvragen zes keer. Sla hem niet over ten gunste van de PDF-hub.
+Deze webroute werkte in zes testvragen zes keer. Sla hem niet over ten gunste van de PDF-hub.
 
-Lees pas daarna `references/doc-map.md` als je moet weten wáár iets staat, of `references/modus-*.md` voor het antwoordformaat.
+Lees pas daarna `references/doc-map.md` als je moet weten wáár iets staat, of `references/modus-*.md` voor het antwoordformaat: alleen het bestand van jouw modus, in dezelfde beurt als je eerste zoekopdracht.
 
-## 2. Twee valkuilen bij het ophalen
+## 2. Twee valkuilen bij het ophalen via het web
+
+Het script zoekt alleen in 12.5 en kent deze valkuilen niet.
 
 **Versiedrift is de grootste foutbron.** Zoekresultaten mengen 9.8, 12.0, 12.1, 14.0, 15.0, 2020R2 en zelfs CA ERwin r7.3 door elkaar. De inhoud verschilt echt: de r7.3-pagina over UDP's bevat een uitzondering die in 12.5 geschrapt is. **Lees het versienummer uit het URL-pad voordat je een resultaat gebruikt.** Staat er iets anders dan 12.5, zeg dat er dan bij in je antwoord. Vaak is het 12.5-equivalent te vinden door in de URL het versienummer te vervangen en die pagina te zoeken.
 

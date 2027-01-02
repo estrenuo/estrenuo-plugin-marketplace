@@ -48,7 +48,7 @@ docs/                             # lokaal werk, in .gitignore — niet committe
 ## Plugins in deze marketplace
 
 - **myrag-wiki** — Skills + agents voor het onderhouden van een Obsidian-based LLM wiki (ingest, query, lint, explore, start). Werkt met upstream qmd; MCP-server staat in `myrag-wiki/.mcp.json` als `qmd-feat` (historische naam). De skills zoeken via `mcp__plugin_myrag-wiki_qmd-feat__*` tools (plugin-scoped prefix) en herindexeren via Bash met `"$HOME/.local/bin/qmd" update && "$HOME/.local/bin/qmd" embed`. Plugin levert ook `templates/CLAUDE.md` dat user-vaults kopiëren als hun eigen vault-schema — dat template is **niet** dezelfde CLAUDE.md als deze.
-- **erwin-docs** — Documentatie-skill voor erwin Data Modeler 12.5. Eén skill (`skills/erwin-docs/`) met zes referentiebestanden in `references/`. Geen MCP-servers of scripts; vereist alleen web search + web fetch in de sessie, want de skill zoekt live in de erwin 12.5-bookshelf.
+- **erwin-docs** — Documentatie-skill voor erwin Data Modeler 12.5. Eén skill (`skills/erwin-docs/`) met zes referentiebestanden in `references/`. Geen MCP-servers. Met een shell zoekt `skills/erwin-docs/scripts/erwin_docs.py` in de erwin 12.5-bookshelf; zonder shell doet de skill dat met web search + web fetch.
 
 ## Bekende conventies
 

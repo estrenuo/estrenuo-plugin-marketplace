@@ -21,6 +21,11 @@ De skill brengt zes referentiebestanden mee (`references/`): een doc-map van
 de 12.5-bookshelf, een vraag-naar-pagina-gids, en per modus een
 antwoordformaat.
 
+Het script `scripts/erwin_docs.py` (alleen Python-standaardbibliotheek) zoekt in
+de index van de 12.5-bookshelf, haalt pagina's met volledige tekst op, meldt waar
+twee gidsen elkaar tegenspreken, en doorzoekt de lijsten met opgeloste en bekende
+fouten van 12.5 tot en met 15.0. Zonder shell valt de skill terug op web search.
+
 ## Installeren
 
 ### Via GitHub
@@ -51,6 +56,9 @@ Voeg de marketplace toe aan team-`settings.json` zodat alle teamleden hem automa
 ## Vereisten
 
 - **Web search + web fetch** moeten beschikbaar zijn in de sessie: de skill
-  zoekt en leest live in de erwin 12.5-bookshelf en gebruikt geen lokale kopie
-  van de documentatie.
+  zoekt en leest in de erwin 12.5-bookshelf. De plugin bevat geen kopie van de
+  documentatie.
+- **Optioneel, voor het script:** een shell met internet en `python3`, en
+  `pdftotext` (poppler) om PDF-gidsen te doorzoeken. Opgehaalde pagina's blijven
+  90 dagen in `~/.cache/erwin-docs-12.5` staan.
 - Geen MCP-servers of externe tools nodig.
